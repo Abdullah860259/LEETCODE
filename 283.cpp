@@ -3,22 +3,21 @@
 
 using namespace std;
 
-void moveZeroes(vector<int> &nums)
+void moveZeroes(vector<int> &nums, vector<int>& answer)
 {
-    for (int i = 0; i < nums.size(); i++)
+    int i = 0;
+    int j = nums.size() - 1;
+    for (int k = 0; k < nums.size(); k++)
     {
-        if (nums[i] == 0)
+        if (nums[k] == 0)
         {
-            for (int j = i + 1; j < nums.size(); j++)
-            {
-                if (nums[j] != 0)
-                {
-                    int temp = nums[i];
-                    nums[i] = nums[j];
-                    nums[j] = temp;
-                    break;
-                }
-            }
+            answer[j] = 0;
+            j--;
+        }
+        else
+        {
+            answer[i] = nums[k];
+            i++;
         }
     }
 }
@@ -26,9 +25,11 @@ void moveZeroes(vector<int> &nums)
 int main()
 {
     vector<int> nums = {0, 1, 0, 3, 12};
-    moveZeroes(nums);
-    for(int i = 0;i<nums.size();i++){
-        cout<<nums[i] << " ";
+    vector<int> answer(5);
+    moveZeroes(nums, answer);
+    for (int i = 0; i < nums.size(); i++)
+    {
+        cout << answer[i] << " ";
     }
     return 0;
 }
