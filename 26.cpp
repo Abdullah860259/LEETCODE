@@ -11,9 +11,7 @@ int removeDuplicates(vector<int> &nums)
     {
         if (nums[j] > nums[i])
         {
-            int temp = nums[j];
-            nums[j] = nums[i + 1];
-            nums[i + 1] = temp;
+            nums[i + 1] = nums[j];
             i++;
         }
     }
