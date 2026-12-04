@@ -4,13 +4,8 @@
 using namespace std;
 
 int firstMatchingIndex(string s) {
-        int mid = -1;
         int n = s.length();
-        if (n % 2 == 0)
-            mid = (n - 1) / 2;
-        else
-            mid = n / 2;
-        for (int i = 0; i <= mid; i++) {
+        for (int i = 0; i < n/2; i++) {
             if (s[i] == s[n - i - 1]) {
                 return i;
             }
