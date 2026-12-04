@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 
 using namespace std;
 
@@ -8,13 +9,6 @@ int removeDuplicates(vector<int> &nums)
     int n = nums.size();
     for (int j = 0; j < n; j++)
     {
-        if (j < nums.size() - 1)
-        {
-            if (nums[j] > nums[j + 1])
-            {
-                break;
-            }
-        }
         if (nums[j] > nums[i])
         {
             int temp = nums[j];
@@ -26,7 +20,7 @@ int removeDuplicates(vector<int> &nums)
     return i + 1;
 }
 
-    int main()
+int main()
 {
 
     return 0;
